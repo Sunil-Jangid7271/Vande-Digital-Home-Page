@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vande Digital</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" type="text/css" >
+</head>
+
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="brand-name">VANDE DIGITAL</div>
+
+          <h1 class="hero-title">
+            Building Modern Brands With <span>Strategy</span>, Systems & Scalable Execution.
+          </h1>
+
+          <p class="hero-text">
+            We help ambitious businesses grow through premium digital systems that combine strategic clarity, performance marketing, content direction, and execution built for long-term brand value.
+          </p>
+
+          <div class="hero-btns">
+            <a href="#" class="btn btn-primary">Schedule Strategy Call</a>
+            <a href="#approach" class="btn btn-secondary">Explore Our Approach</a>
+          </div>
+
+          <p class="trust-line">
+            Based in Jodhpur, partnering with growth-focused brands across India and beyond.
+          </p>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-card">
+            <div class="card-badge">Growth Architecture</div>
+
+            <h3>Strategy-First Growth Systems</h3>
+            <p>
+              We go beyond campaigns and content calendars. We build structured growth
+              systems that sharpen positioning, strengthen trust, and create measurable
+              business momentum.
+            </p>
+
+            <div class="typing-stat-box">
+              <div class="typing-title" id="typingTitle"></div>
+              <div class="typing-text" id="typingText"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    const stats = [
+      {
+        title: "1. Brand",
+        text: "Sharper positioning with premium market clarity"
+      },
+      {
+        title: "2. Growth",
+        text: "Performance-led execution designed for momentum"
+      },
+      {
+        title: "3. Systems",
+        text: "Scalable structures that support long-term expansion"
+      },
+      {
+        title: "4. Trust",
+        text: "A refined digital presence that feels instantly credible"
+      }
+    ];
+
+    const titleEl = document.getElementById("typingTitle");
+    const textEl = document.getElementById("typingText");
+    let index = 0;
+
+    function typeText(element, text, speed, callback) {
+      let i = 0;
+      element.textContent = "";
+
+      const timer = setInterval(() => {
+        element.textContent += text.charAt(i);
+        i++;
+
+        if (i >= text.length) {
+          clearInterval(timer);
+          if (callback) callback();
+        }
+      }, speed);
+    }
+
+    function playTyping() {
+      const current = stats[index];
+
+      titleEl.textContent = "";
+      textEl.textContent = "";
+
+      typeText(titleEl, current.title, 70, () => {
+        setTimeout(() => {
+          typeText(textEl, current.text, 35, () => {
+            setTimeout(() => {
+              index = (index + 1) % stats.length;
+              playTyping();
+            }, 1400);
+          });
+        }, 200);
+      });
+    }
+
+    playTyping();
+  </script>
+
+
+  <!-- SECTION 2 -->
+<section class="vd-systems-highlight">
+    <div class="container">
+      <div class="vd-systems-panel">
+        <div class="vd-systems-chip">Why Systems Matter</div>
+
+        <h2 class="vd-systems-heading">
+          Most Businesses Don’t Need More Marketing.<br>
+          They Need <span>Better Systems</span>.
+        </h2>
+
+        <p class="vd-systems-copy is-typing" id="vdSystemsTypingText"></p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const vdSystemsMessage = `Running ads is easy. Building a business that consistently attracts attention, creates trust, and converts the right customers requires structure.
+
+At Vande Digital, we focus on creating repeatable growth systems instead of disconnected marketing activities. Because growth without systems eventually breaks.`;
+
+    const vdSystemsTypingElement = document.getElementById("vdSystemsTypingText");
+    let vdSystemsCharIndex = 0;
+
+    function vdBeginTypingCycle() {
+      vdSystemsTypingElement.textContent = "";
+      vdSystemsTypingElement.classList.add("is-typing");
+      vdSystemsCharIndex = 0;
+      vdRenderTypingFrame();
+    }
+
+    function vdRenderTypingFrame() {
+      if (vdSystemsCharIndex < vdSystemsMessage.length) {
+        vdSystemsTypingElement.textContent += vdSystemsMessage.charAt(vdSystemsCharIndex);
+        vdSystemsCharIndex++;
+        setTimeout(vdRenderTypingFrame, 22);
+      } else {
+        setTimeout(vdBeginTypingCycle, 2000);
+      }
+    }
+
+    vdBeginTypingCycle();
+  </script>
+
+  <!-- SECTION 3 -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Clarity <span>Before</span> Execution</h2>
+      <p class="section-subtitle">
+        Before any campaign, content, or strategy, we define the right direction first so every action creates meaningful progress.
+      </p>
+
+      <div class="carousel">
+        <div class="box-track" id="boxTrack">
+          <div class="box">
+            <div class="box-icon">
+              <img src="./assets/icon01.png" alt="" width="100%" height="100%">
+            </div>
+            <h4>What is the actual problem?</h4>
+            <p>We identify the real bottleneck that is stopping growth and blocking forward momentum.</p>
+          </div>
+
+          <div class="box">
+            <div class="box-icon">
+              <img src="./assets/icon2.png" alt="" width="100%" height="100%">
+            </div>
+            <h4>What outcome matters most?</h4>
+            <p>We stay focused only on outcomes that create real business impact and measurable results.</p>
+          </div>
+
+          <div class="box">
+            <div class="box-icon">
+              <img src="./assets/icon03.png" alt="" width="100%" height="100%">
+            </div>
+            <h4>How will success be measured?</h4>
+            <p>Every system is aligned with tracking, reporting, and practical KPIs that actually matter.</p>
+          </div>
+
+          <div class="box">
+            <div class="box-icon">
+              <img src="./assets/icon4.png" alt="" width="100%" height="100%">
+            </div>
+            <h4>Execution Without Noise</h4>
+            <p>Without clarity, execution becomes random activity. With clarity, every move pushes growth forward.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const track = document.getElementById("boxTrack");
+    const originals = Array.from(track.children);
+    const gapDesktop = 22;
+    const gapMobile = 15;
+    let current = 0;
+
+    originals.forEach((box) => {
+      track.appendChild(box.cloneNode(true));
+    });
+
+    const boxes = Array.from(track.children);
+
+    function getGap() {
+      return window.innerWidth <= 768 ? gapMobile : gapDesktop;
+    }
+
+    function getStepWidth() {
+      return boxes[0].offsetWidth + getGap();
+    }
+
+    function setActiveBox() {
+      boxes.forEach((box) => box.classList.remove("active"));
+
+      if (window.innerWidth <= 768) {
+        if (boxes[current]) boxes[current].classList.add("active");
+      } else {
+        const centerIndex = current + 1;
+        if (boxes[centerIndex]) boxes[centerIndex].classList.add("active");
+      }
+    }
+
+    function moveSlider(withTransition = true) {
+      track.style.transition = withTransition ? "transform 0.6s ease" : "none";
+      track.style.transform = `translateX(-${current * getStepWidth()}px)`;
+      setActiveBox();
+    }
+
+    function nextSlide() {
+      current++;
+      moveSlider(true);
+
+      if (current >= originals.length) {
+        setTimeout(() => {
+          current = 0;
+          moveSlider(false);
+        }, 620);
+      }
+    }
+
+    setActiveBox();
+    setInterval(nextSlide, 2500);
+
+    window.addEventListener("resize", () => {
+      moveSlider(false);
+    });
+  </script>
+
+
+  <!-- SECTION 4 -->
+  <div class="vd-roadmap-wrap">
+    <section class="roadmap-section" id="roadmapSection">
+      <div class="container">
+        <div class="section-top">
+          <h2 class="section-title">What We <span>Build</span></h2>
+          <p class="section-subtitle">
+            Systems, assets, and execution designed for long-term results.
+          </p>
+        </div>
+
+        <div class="roadmap-board">
+          <div class="road-line">
+            <div class="road-line-fill" id="roadLineFill"></div>
+          </div>
+
+          <div class="road-step left">
+            <div class="text-block">
+              <h3>Performance Systems</h3>
+              <p>Data-driven campaigns designed to generate measurable business outcomes and not vanity metrics.</p>
+            </div>
+            <div class="step-dot-wrap">
+              <div class="step-dot">01</div>
+            </div>
+            <div class="image-block">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Performance systems">
+            </div>
+          </div>
+
+          <div class="road-step right">
+            <div class="image-block">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Digital experiences">
+            </div>
+            <div class="step-dot-wrap">
+              <div class="step-dot">02</div>
+            </div>
+            <div class="text-block">
+              <h3>Digital Experiences</h3>
+              <p>Websites and landing pages built for clarity, trust, and conversion.</p>
+            </div>
+          </div>
+
+          <div class="road-step left">
+            <div class="text-block">
+              <h3>Brand Communication</h3>
+              <p>Content systems that improve perception, attention, and long-term positioning.</p>
+            </div>
+            <div class="step-dot-wrap">
+              <div class="step-dot">03</div>
+            </div>
+            <div class="image-block">
+              <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1200&q=80" alt="Brand communication">
+            </div>
+          </div>
+
+          <div class="road-step right">
+            <div class="image-block">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Growth infrastructure">
+            </div>
+            <div class="step-dot-wrap">
+              <div class="step-dot">04</div>
+            </div>
+            <div class="text-block">
+              <h3>Growth Infrastructure</h3>
+              <p>Processes, automation, and marketing systems designed for scalable execution.</p>
+            </div>
+          </div>
+
+          <div class="final-step">
+            <div class="final-card">
+              <h2 class="section-title">We Don’t Operate On <span>Guesswork</span>.</h2>
+              <p class="section-subtitle">
+                Most agencies rely on trends, assumptions, and random execution.
+                <br><br>
+                We rely on structured thinking, customer psychology, measurable outcomes, and repeatable systems.
+                Every decision is backed by logic, data, and business impact.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const section = document.getElementById("roadmapSection");
+      const fill = document.getElementById("roadLineFill");
+      const steps = section ? section.querySelectorAll(".road-step") : [];
+
+      function updateRoadmap() {
+        if (!section || !fill || !steps.length) return;
+
+        const rect = section.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        const start = windowHeight * 0.85;
+        const end = rect.height + windowHeight * 0.15;
+        const progress = Math.min(Math.max((start - rect.top) / end, 0), 1);
+
+        fill.style.height = (progress * 100) + "%";
+
+        const triggerLine = windowHeight * 0.52;
+        let anyActive = false;
+
+        steps.forEach((step) => {
+          const stepRect = step.getBoundingClientRect();
+          const stepCenter = stepRect.top + stepRect.height / 2;
+
+          step.classList.remove("is-active", "is-complete");
+
+          if (stepCenter < triggerLine - 70) {
+            step.classList.add("is-complete");
+            anyActive = true;
+          } else if (stepCenter < triggerLine + 70) {
+            step.classList.add("is-active");
+            anyActive = true;
+          }
+        });
+
+        if (!anyActive && steps.length) {
+          steps[0].classList.add("is-active");
+        }
+      }
+
+      window.addEventListener("scroll", updateRoadmap);
+      window.addEventListener("resize", updateRoadmap);
+      window.addEventListener("load", updateRoadmap);
+      updateRoadmap();
+    })();
+  </script>
+
+  <!-- SECTION 6 -->
+<section class="systems-section" id="systems">
+    <div class="spotlight" id="spotlight"></div>
+
+    <div class="container">
+      <div class="top">
+        <div>
+          <!-- <div class="eyebrow reveal">Vande Digital Framework</div> -->
+          <h2 class="title reveal">Consistency Comes From <span>Systems</span></h2>
+        </div>
+
+        <p class="intro reveal">
+          Individual effort can vary, but systems create stability. That is why every repeatable activity inside Vande Digital is supported by a structured approach that protects quality and keeps execution dependable.
+        </p>
+      </div>
+
+      <div class="flow">
+        <div class="shimmer-line"></div>
+
+        <div class="item reveal floaty">
+          <span class="number">01</span>
+          <h4>Clear Workflows</h4>
+          <p>Defined execution paths remove confusion and make repeated work smoother, faster, and more reliable.</p>
+        </div>
+
+        <div class="item reveal floaty">
+          <span class="number">02</span>
+          <h4>Documentation</h4>
+          <p>Important systems are recorded properly so quality stays consistent across people, projects, and growth.</p>
+        </div>
+
+        <div class="item reveal floaty">
+          <span class="number">03</span>
+          <h4>Measurable Checkpoints</h4>
+          <p>Visible milestones create clarity around progress and make continuous refinement part of the process.</p>
+        </div>
+
+        <div class="item reveal floaty">
+          <span class="number">04</span>
+          <h4>Defined Ownership</h4>
+          <p>Responsibility is assigned clearly so every stage of execution stays aligned, accountable, and efficient.</p>
+        </div>
+      </div>
+
+      <div class="footer-note reveal">Built for dependable execution at scale</div>
+    </div>
+  </section>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('reveal-active');
+          }, index * 120);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    const section = document.getElementById('systems');
+    const spotlight = document.getElementById('spotlight');
+    const floatItems = document.querySelectorAll('.floaty');
+
+    section.addEventListener('mousemove', (e) => {
+      const rect = section.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      spotlight.style.left = x + 'px';
+      spotlight.style.top = y + 'px';
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      floatItems.forEach((item, i) => {
+        const moveX = (x - centerX) * (0.006 + i * 0.0012);
+        const moveY = (y - centerY) * (0.005 + i * 0.0009);
+        item.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      });
+    });
+
+    section.addEventListener('mouseleave', () => {
+      floatItems.forEach(item => {
+        item.style.transform = 'translate(0,0)';
+      });
+    });
+  </script>
+  <!-- SECTION 7 -->
+   <section class="value-section">
+    <div class="value-container">
+      <div class="value-box">
+        <div class="value-content">
+          <h2 class="value-content-title">We Focus On <span>Long-Term Value</span></h2>
+          <p class="value-content-text">
+            We don’t believe in overpromising.
+            <br><br>
+            Instead we set realistic expectations, communicate transparently, and prioritize sustainable business growth.
+            Our goal is not to impress clients temporarily, our goal is to help businesses make better long-term decisions.
+          </p>
+        </div>
+
+        <div class="value-slider" id="valueSlider">
+          <div class="value-slide active">
+            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80" alt="Realistic Expectations">
+            <div class="value-slide-overlay">
+              <div class="value-slide-content">
+                <span class="value-slide-number">01</span>
+                <h4 class="value-slide-title">Realistic Expectations</h4>
+                <p class="value-slide-text">We focus on what is actually achievable, not what only sounds impressive.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="value-slide">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Transparent Communication">
+            <div class="value-slide-overlay">
+              <div class="value-slide-content">
+                <span class="value-slide-number">02</span>
+                <h4 class="value-slide-title">Transparent Communication</h4>
+                <p class="value-slide-text">Clear communication helps clients make confident and informed business decisions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="value-slide">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80" alt="Sustainable Growth">
+            <div class="value-slide-overlay">
+              <div class="value-slide-content">
+                <span class="value-slide-number">03</span>
+                <h4 class="value-slide-title">Sustainable Growth</h4>
+                <p class="value-slide-text">We prioritize long-term systems and strategies that support steady business growth.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="value-slide">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" alt="Better Decisions">
+            <div class="value-slide-overlay">
+              <div class="value-slide-content">
+                <span class="value-slide-number">04</span>
+                <h4 class="value-slide-title">Better Decisions</h4>
+                <p class="value-slide-text">Our work is built to support smarter choices that create long-lasting value.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const valueSlides = document.querySelectorAll('#valueSlider .value-slide');
+    let valueCurrentIndex = 0;
+
+    function showValueSlide(index) {
+      valueSlides.forEach((slide) => {
+        slide.classList.remove('active');
+      });
+
+      valueSlides[index].classList.add('active');
+      valueCurrentIndex = index;
+    }
+
+    function nextValueSlide() {
+      const nextIndex = (valueCurrentIndex + 1) % valueSlides.length;
+      showValueSlide(nextIndex);
+    }
+
+    setInterval(nextValueSlide, 3000);
+  </script>
+
+  <!-- SECTION 8 -->
+ <section class="approach-section" id="approach">
+    <div class="approach-container">
+
+      <h2 class="approach-title">Our <span>Approach</span></h2>
+      <p class="approach-subtitle">
+        A clear system-driven process for growth.
+      </p>
+
+      <div class="approach-list">
+
+        <div class="approach-step">
+          <div class="approach-step-number">01 — Understand</div>
+          <h4 class="approach-step-title">Analyze</h4>
+          <p class="approach-step-text">
+            We analyze the business, audience, positioning, and growth bottlenecks.
+          </p>
+        </div>
+
+        <div class="approach-step">
+          <div class="approach-step-number">02 — Strategize</div>
+          <h4 class="approach-step-title">Plan</h4>
+          <p class="approach-step-text">
+            Clear systems and execution plans are built around measurable goals.
+          </p>
+        </div>
+
+        <div class="approach-step">
+          <div class="approach-step-number">03 — Execute</div>
+          <h4 class="approach-step-title">Implement</h4>
+          <p class="approach-step-text">
+            Campaigns, content, and digital assets are implemented systematically.
+          </p>
+        </div>
+
+        <div class="approach-step">
+          <div class="approach-step-number">04 — Optimize</div>
+          <h4 class="approach-step-title">Improve</h4>
+          <p class="approach-step-text">
+            Data is reviewed continuously to improve performance and efficiency.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- SECTION 9 -->
+   <section class="learning-luxe">
+    <div class="learning-luxe__noise"></div>
+    <div class="learning-luxe__halo learning-luxe__halo--one"></div>
+    <div class="learning-luxe__halo learning-luxe__halo--two"></div>
+
+    <div class="learning-luxe__wrap">
+      <div class="learning-luxe__side">SYSTEM EVOLUTION</div>
+
+      <div class="learning-luxe__main">
+        <div class="learning-luxe__topline">
+          <span></span>
+          <p>Learning Architecture</p>
+        </div>
+
+        <h2 class="learning-luxe__title">
+          Every Project Should Improve The <span>System</span>
+        </h2>
+
+        <div class="learning-luxe__content">
+          <p class="learning-luxe__text">
+            Every campaign teaches something. Every project creates insight.
+            <br><br>
+            We continuously document what worked, what failed, what can scale, and what should improve.
+            Because growth compounds when learning becomes systematic.
+          </p>
+
+          <div class="learning-luxe__notes">
+            <!-- <div class="learning-luxe__note">
+              <small>01</small>
+              <p>Capture what worked</p>
+            </div>
+            <div class="learning-luxe__note">
+              <small>02</small>
+              <p>Study what failed</p>
+            </div>
+            <div class="learning-luxe__note">
+              <small>03</small>
+              <p>Scale what matters</p>
+            </div>
+            <div class="learning-luxe__note">
+              <small>04</small>
+              <p>Refine what improves</p>
+            </div> -->
+          </div>
+        </div>
+
+        <div class="learning-luxe__ticker">
+          <div class="learning-luxe__ticker-track">
+            <span>What Worked</span>
+            <span>What Failed</span>
+            <span>What Can Scale</span>
+            <span>What Should Improve</span>
+            <span>What Worked</span>
+            <span>What Failed</span>
+            <span>What Can Scale</span>
+            <span>What Should Improve</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 10 CTA -->
+  <section class="cta">
+    <div class="container">
+      <h2>Serious Growth Requires <span>Serious Thinking</span>.</h2>
+      <p>
+        If your business is looking for random marketing activities — we may not be the right fit.
+        <br><br>
+        But if you want strategic clarity, scalable systems, measurable growth, and long-term digital infrastructure,
+        let’s build something meaningful.
+      </p>
+
+      <a href="#" class="btn btn-primary">→ Book Your Strategy Session</a>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <h3>Vande Digital</h3>
+      <p>Strategy-Led Digital Growth For Modern Businesses.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
